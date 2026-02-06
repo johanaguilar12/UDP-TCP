@@ -1,0 +1,22 @@
+@startuml
+title Comunicación UDP Cliente-Servidor (Echo)
+
+actor Usuario
+participant "UDPClient" as Client
+participant "UDPServer" as Server
+
+Usuario -> Client : Ejecuta cliente\n(mensaje, host)
+Client -> Client : Crear DatagramSocket
+Client -> Client : Convertir mensaje a bytes
+
+Client -> Server : DatagramPacket(mensaje)
+activate Server
+Server -> Server : receive(request)
+Server -> Server : Crear reply con mismos datos
+Server -> Client : DatagramPacket(reply)
+deactivate Server
+
+Client -> Client : receive(reply)
+Client -> Usuario : Mostrar mensaje recibido
+
+@enduml

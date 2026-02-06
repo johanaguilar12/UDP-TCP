@@ -1,0 +1,22 @@
+@startuml
+title Servicio UDP Discard
+
+actor Usuario
+participant "UDPDiscardClient" as Client
+participant "UDPDiscardServer" as Server
+
+Usuario -> Client : Escribe mensaje
+Client -> Client : Leer entrada del usuario
+Client -> Client : Crear DatagramSocket
+
+Client -> Server : DatagramPacket(mensaje)
+activate Server
+Server -> Server : receive(packet)
+Server -> Server : Mostrar mensaje en consola
+note right of Server
+El servidor no responde
+(el mensaje se descarta)
+end note
+deactivate Server
+
+@enduml

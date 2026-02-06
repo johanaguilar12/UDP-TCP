@@ -1,0 +1,19 @@
+@startuml
+title Grupo de Mensajería Multicast
+
+actor Usuario
+participant "MulticastPeer A" as PeerA
+participant "Grupo Multicast\n228.5.6.7" as Group
+participant "MulticastPeer B" as PeerB
+
+Usuario -> PeerA : Escribe mensaje
+PeerA -> PeerA : Leer entrada
+PeerA -> Group : Enviar DatagramPacket
+
+Group -> PeerB : Distribuir mensaje
+PeerB -> PeerB : Mostrar mensaje
+
+Group -> PeerA : Distribuir mensaje
+PeerA -> PeerA : Mostrar mensaje
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title Servicio TCP Conversor de Temperaturas
+
+actor Usuario
+participant "TCPTempClient" as Client
+participant "TCPTempServer" as Server
+
+Usuario -> Client : Solicita conexión
+Client -> Client : Crear Socket TCP
+Client -> Server : Establecer conexión (connect)
+activate Server
+
+Server -> Client : Solicita tipo de conversión\n(1:C→F, 2:F→C)
+Client -> Usuario : Mostrar opciones
+Usuario -> Client : Selecciona tipo de conversión
+Client -> Server : Enviar opción
+
+Server -> Client : Solicita valor de temperatura
+Client -> Usuario : Solicitar temperatura
+Usuario -> Client : Ingresa valor
+Client -> Server : Enviar temperatura
+
+Server -> Server : Procesar conversión
+Server -> Client : Enviar resultado
+
+Client -> Usuario : Mostrar resultado
+Client -> Server : Cerrar conexión
+deactivate Server
+
+@enduml
